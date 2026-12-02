@@ -1,6 +1,5 @@
 import { t } from '../shared/localization';
 import type { Language, RuntimeMessage, SiteMode, StateResponse, Theme } from '../shared/types';
-import { domainMatches } from '../shared/validation';
 import { formatRemaining } from '../shared/utilities';
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;

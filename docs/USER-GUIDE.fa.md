@@ -4,7 +4,7 @@ ClearShield یک افزونه محلی برای Chrome و مرورگرهای م�
 
 ## نصب
 
-1. فایل `ClearShield-1.0.0.zip` را دانلود و از حالت فشرده خارج کنید.
+1. فایل `ClearShield-1.1.0.zip` را دانلود و از حالت فشرده خارج کنید.
 2. در Chrome صفحه `chrome://extensions` را باز کنید.
 3. گزینهٔ Developer mode را روشن کنید.
 4. روی Load unpacked بزنید و پوشه‌ای را انتخاب کنید که فایل `manifest.json` در ریشهٔ آن قرار دارد.
