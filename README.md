@@ -85,7 +85,7 @@ YouTube filtering is **off by default** and independent from the global website 
 | Optional `declarativeNetRequestFeedback` | Read recent DNR rule matches for the optional statistics view. |
 | Optional `http://*/*` and `https://*/*` | Allow the user to opt into cosmetic filtering across websites. These are not requested at installation. |
 
-The optional broad host permission is only requested after the user explicitly enables all-site cosmetic filtering. If it is declined, network filtering remains available. The popup also supports granting access to a single current website.
+The optional broad host permission is requested only if the user explicitly enables automatic cosmetic filtering across all websites in the dashboard. If it is declined, network filtering and manual current-tab cleanup remain available. Manual cleanup uses temporary active-tab access and does not request a separate website permission.
 
 ## Privacy
 

@@ -10,4 +10,4 @@
 | Optional `declarativeNetRequestFeedback` | Inspect recent matched DNR rules for the statistics page. |
 | Optional HTTP and HTTPS host patterns | Run cosmetic filtering on sites the user has authorized. |
 
-No `<all_urls>` host permission is requested at installation. The manual current-tab action uses temporary `activeTab` access and does not request a separate host permission for each website. Optional automatic cosmetic filtering can still request the specific or all-site host access only after the user chooses it. Network filtering does not require page host access. The all-sites cosmetic option uses a separate permission prompt, and the popup can request access for only the currently active website.
+No `<all_urls>` host permission is requested at installation. Network filtering and the manual current-tab cleanup do not require page host access. Manual cleanup uses the temporary `activeTab` grant after the user opens the extension. Automatic cosmetic filtering can request optional all-sites host access only after the user explicitly enables it in the dashboard.
