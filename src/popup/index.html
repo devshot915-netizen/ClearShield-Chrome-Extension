@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
   <title>ClearShield</title>
   <link rel="stylesheet" href="../styles/variables.css" />
   <link rel="stylesheet" href="../styles/components.css" />
@@ -10,42 +11,128 @@
 </head>
 <body class="popup-body">
   <main class="popup-shell">
-    <header class="brand-row">
-      <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2.5 27 7v8.5c0 7.1-4.6 11.6-11 14-6.4-2.4-11-6.9-11-14V7l11-4.5Z"/><path d="m10.5 16 3.6 3.6 7.7-8"/></svg></div>
-      <div><strong>ClearShield</strong><small data-i18n="appSubtitle">محافظ هوشمند مرور وب</small></div>
-      <span class="version-pill">1.0</span>
+    <header class="popup-header">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 2.5 27 7v8.5c0 7.1-4.6 11.6-11 14-6.4-2.4-11-6.9-11-14V7l11-4.5Z"/><path d="m10.5 16 3.6 3.6 7.7-8"/></svg>
+        </div>
+        <div class="brand-copy">
+          <strong>ClearShield</strong>
+          <span data-i18n="appSubtitle">محافظ هوشمند مرور وب</span>
+        </div>
+      </div>
+      <button id="languageToggle" class="language-toggle" type="button" aria-label="Change language">EN</button>
     </header>
-    <section class="master-card">
-      <div class="master-top"><div><span class="eyebrow" data-i18n="globalProtection">محافظت کلی</span><strong id="globalStatus">—</strong></div><label class="switch"><input id="globalToggle" type="checkbox" aria-label="Global protection"><span></span></label></div>
-      <div class="status-line"><span class="status-dot" id="statusDot"></span><span id="statusText" data-i18n="protectionOn">محافظت فعال است</span></div>
+
+    <section class="protection-card" aria-labelledby="globalHeading">
+      <div class="protection-card-top">
+        <div class="protection-copy">
+          <span class="overline" data-i18n="globalProtection">محافظت کلی</span>
+          <h1 id="globalStatus">—</h1>
+          <div class="protection-status">
+            <span class="status-indicator" id="statusDot"></span>
+            <span id="statusText" data-i18n="protectionOn">محافظت فعال است</span>
+          </div>
+        </div>
+        <label class="switch switch-large">
+          <input id="globalToggle" type="checkbox" aria-label="Global protection" />
+          <span class="switch-track"></span>
+        </label>
+      </div>
+      <div class="protection-card-bottom">
+        <span class="shield-mini" aria-hidden="true">✓</span>
+        <span data-i18n="globalNote">خاموش‌کردن محافظت کلی، همه قوانین شبکه و پاک‌سازی ظاهری را متوقف می‌کند.</span>
+      </div>
     </section>
-    <section class="site-card">
-      <div class="section-heading"><div><span class="eyebrow" data-i18n="currentWebsite">وب‌سایت فعلی</span><strong id="domainText">—</strong></div><span class="site-icon">◎</span></div>
-      <label class="field-label" for="siteMode" data-i18n="siteProtection">محافظت این وب‌سایت</label>
+
+    <section class="surface-card website-card">
+      <div class="card-heading">
+        <div>
+          <span class="overline" data-i18n="currentWebsite">وب‌سایت فعلی</span>
+          <strong data-i18n="siteProtection">محافظت این وب‌سایت</strong>
+        </div>
+        <span class="heading-icon" aria-hidden="true">◎</span>
+      </div>
+      <div class="domain-display">
+        <span class="domain-symbol" aria-hidden="true">↗</span>
+        <strong id="domainText" dir="ltr">—</strong>
+      </div>
+      <label class="field-label" for="siteMode" data-i18n="siteMode">وضعیت این سایت</label>
       <select id="siteMode" class="select-control">
         <option value="inherit" data-i18n="inherit">پیروی از تنظیم کلی</option>
         <option value="enabled" data-i18n="enable">فعال</option>
         <option value="disabled" data-i18n="disable">خاموش</option>
       </select>
-      <p class="tiny-note" id="siteStatus">—</p>
-      <button id="siteCosmeticAccess" class="text-action" hidden data-i18n="sitePermission">اعطای دسترسی این سایت</button>
-    </section>
-    <section class="quick-row">
-      <div class="quick-card"><div><span class="quick-icon youtube-icon">▶</span><span data-i18n="youtube">محافظت یوتیوب</span></div><label class="switch small"><input id="youtubeToggle" type="checkbox" aria-label="YouTube protection"><span></span></label></div>
-      <div class="quick-card"><div><span class="quick-icon pause-icon">Ⅱ</span><span data-i18n="pause">توقف موقت</span></div><button id="pauseMenu" class="round-button" aria-label="Pause options">⌄</button></div>
-    </section>
-    <section id="pausePanel" class="pause-panel" hidden>
-      <div class="pause-options">
-        <button data-pause="10">۱۰ دقیقه</button><button data-pause="30">۳۰ دقیقه</button><button data-pause="60">۱ ساعت</button><button data-pause="1440">۲۴ ساعت</button><button data-pause="indefinite">دستی</button>
+      <div class="site-footer">
+        <span class="site-state-dot" id="siteStateDot"></span>
+        <span id="siteStatus">—</span>
       </div>
-      <p id="pauseRemaining" class="tiny-note"></p>
-      <button id="cancelPause" class="text-action" hidden data-i18n="cancelPause">لغو توقف</button>
+      <button id="siteCosmeticAccess" class="permission-link" type="button" hidden data-i18n="sitePermission">اعطای دسترسی این سایت</button>
     </section>
-    <div class="stats-strip">
-      <div><strong id="cosmeticCount">—</strong><span data-i18n="blocked">عناصر تبلیغاتی پنهان‌شده</span></div>
-      <div><strong id="networkCount">—</strong><span data-i18n="networkMatches">تطبیق‌های شبکه در دسترس</span></div>
-    </div>
-    <footer class="popup-footer"><span id="toast" role="status" aria-live="polite"></span><button id="openOptions" class="primary-button"><span>⚙</span><span data-i18n="openDashboard">باز کردن داشبورد</span></button></footer>
+
+    <section class="quick-controls" aria-label="Quick controls">
+      <article class="surface-card quick-card">
+        <div class="quick-card-heading">
+          <span class="quick-icon youtube-icon" aria-hidden="true">▶</span>
+          <span class="quick-label" data-i18n="youtube">محافظت یوتیوب</span>
+        </div>
+        <div class="quick-card-bottom">
+          <span class="quick-description" id="youtubeStatus">—</span>
+          <label class="switch">
+            <input id="youtubeToggle" type="checkbox" aria-label="YouTube protection" />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+      </article>
+      <article class="surface-card quick-card">
+        <div class="quick-card-heading">
+          <span class="quick-icon pause-icon" aria-hidden="true">Ⅱ</span>
+          <span class="quick-label" data-i18n="pause">توقف موقت</span>
+        </div>
+        <div class="quick-card-bottom">
+          <span class="quick-description" id="pauseSummary">—</span>
+          <button id="pauseMenu" class="more-button" type="button" aria-label="Pause options" aria-expanded="false">⌄</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="pausePanel" class="surface-card pause-panel" hidden>
+      <div class="pause-panel-heading">
+        <strong data-i18n="pause">توقف موقت</strong>
+        <span class="pause-caption" data-i18n="pauseRemaining">زمان باقی‌مانده توقف</span>
+      </div>
+      <div class="pause-options">
+        <button type="button" data-pause="10" data-i18n="pause10">۱۰ دقیقه</button>
+        <button type="button" data-pause="30" data-i18n="pause30">۳۰ دقیقه</button>
+        <button type="button" data-pause="60" data-i18n="pause60">۱ ساعت</button>
+        <button type="button" data-pause="1440" data-i18n="pause24">۲۴ ساعت</button>
+        <button type="button" data-pause="indefinite" data-i18n="pauseForever">تا فعال‌سازی دستی</button>
+      </div>
+      <div class="pause-panel-footer">
+        <span id="pauseRemaining">—</span>
+        <button id="cancelPause" class="cancel-pause" type="button" hidden data-i18n="cancelPause">لغو توقف</button>
+      </div>
+    </section>
+
+    <section class="stats-row" aria-label="Local statistics">
+      <article class="stat-card">
+        <span class="stat-icon cosmetic-stat" aria-hidden="true">✦</span>
+        <div><strong id="cosmeticCount">—</strong><span data-i18n="cosmeticCount">عناصر پنهان‌شده (محلی)</span></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon network-stat" aria-hidden="true">⌁</span>
+        <div><strong id="networkCount">—</strong><span data-i18n="networkCount">تطبیق‌های اخیر شبکه</span></div>
+      </article>
+    </section>
+
+    <footer class="popup-footer">
+      <span class="footer-version">CLEARSHIELD <b>1.0.0</b></span>
+      <button id="openOptions" class="dashboard-button" type="button">
+        <span data-i18n="openDashboard">باز کردن داشبورد</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </footer>
+    <div id="toast" class="toast-message" role="status" aria-live="polite"></div>
   </main>
   <script type="module" src="./popup.js"></script>
 </body>

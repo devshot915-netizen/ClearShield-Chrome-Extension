@@ -36,7 +36,7 @@ const messages = {
     currentWebsite: 'Current website', siteProtection: 'This website', youtube: 'YouTube protection', pause: 'Pause protection', resume: 'Resume protection',
     settings: 'Settings', openDashboard: 'Open dashboard', blocked: 'Cosmetic elements hidden', networkMatches: 'Network matches available',
     siteUnavailable: 'This page cannot be managed', enable: 'Enable', disable: 'Disable', inherit: 'Use global setting', enabled: 'Enabled', disabled: 'Disabled',
-    pause10: '10 minutes', pause30: '30 minutes', pause60: '1 hour', pause24: '24 hours', pauseForever: 'Until manually resumed', cancelPause: 'Cancel pause',
+    pause10: '10 minutes', pause30: '30 minutes', pause60: '1 hour', pause24: '24 hours', pauseForever: 'Until resumed', cancelPause: 'Cancel pause',
     saved: 'Saved', error: 'Error', dashboard: 'Dashboard', websiteProtection: 'Website protection', youtubeProtection: 'YouTube protection', filteringRules: 'Filtering rules',
     lists: 'Allowlist & blocklist', statistics: 'Statistics & activity', appearance: 'Appearance & language', advanced: 'Advanced settings', about: 'About ClearShield',
     overview: 'Overview', globalStatus: 'Global status', active: 'On', inactive: 'Off', networkFiltering: 'Network filtering', cosmeticFiltering: 'Cosmetic filtering',

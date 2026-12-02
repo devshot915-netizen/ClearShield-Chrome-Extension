@@ -1,5 +1,5 @@
 import { t } from '../shared/localization';
-import type { Language, RuntimeMessage, SiteMode, StateResponse } from '../shared/types';
+import type { Language, RuntimeMessage, SiteMode, StateResponse, Theme } from '../shared/types';
 import { formatRemaining } from '../shared/utilities';
 import { requestCurrentSiteCosmeticAccess } from '../shared/site-access';
 
@@ -8,6 +8,7 @@ let language: Language = 'fa';
 let currentDomain = '';
 let currentUrl = '';
 let response: StateResponse | null = null;
+let pauseRefreshTimer: number | undefined;
 
 async function send(message: RuntimeMessage): Promise<unknown> {
   return chrome.runtime.sendMessage(message);
@@ -15,7 +16,7 @@ async function send(message: RuntimeMessage): Promise<unknown> {
 
 function showToast(message: string): void {
   $('toast').textContent = message;
-  window.setTimeout(() => { $('toast').textContent = ''; }, 1800);
+  window.setTimeout(() => { $('toast').textContent = ''; }, 2200);
 }
 
 function applyLanguage(next: Language): void {
@@ -26,30 +27,44 @@ function applyLanguage(next: Language): void {
     const key = element.dataset.i18n as Parameters<typeof t>[1];
     if (key) element.textContent = t(language, key);
   });
+  $('languageToggle').textContent = language === 'fa' ? 'EN' : 'فا';
+  $('languageToggle').setAttribute('aria-label', language === 'fa' ? 'Switch to English' : 'تغییر زبان به فارسی');
 }
 
-function getPauseUntil(): number | null {
-  return response?.state.settings.pauseUntil ?? null;
+function applyTheme(theme: Theme): void {
+  const actual = theme === 'system'
+    ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+    : theme;
+  document.documentElement.dataset.theme = actual;
 }
 
 function render(): void {
   if (!response) return;
   const settings = response.state.settings;
   applyLanguage(settings.language);
+  applyTheme(settings.theme);
+
   ($('globalToggle') as HTMLInputElement).checked = settings.globalEnabled;
-  ($('youtubeToggle') as HTMLInputElement).checked = settings.youtubeEnabled;
   $('globalStatus').textContent = settings.globalEnabled ? t(language, 'active') : t(language, 'inactive');
   $('statusText').textContent = response.effectiveProtection ? t(language, 'protectionOn') : t(language, 'protectionOff');
   $('statusDot').classList.toggle('off', !response.effectiveProtection);
+
   $('domainText').textContent = currentDomain || t(language, 'siteUnavailable');
   const siteMode = response.site?.mode ?? 'inherit';
   ($('siteMode') as HTMLSelectElement).value = siteMode;
   ($('siteMode') as HTMLSelectElement).disabled = !currentDomain;
   $('siteStatus').textContent = response.site?.protected ? t(language, 'statusProtected') : t(language, 'statusUnprotected');
+  $('siteStateDot').classList.toggle('off', !response.site?.protected);
+
+  ($('youtubeToggle') as HTMLInputElement).checked = settings.youtubeEnabled;
+  $('youtubeStatus').textContent = settings.youtubeEnabled ? t(language, 'enabled') : t(language, 'disabled');
+
   $('cosmeticCount').textContent = String(response.state.stats.cosmeticHiddenTotal);
   $('networkCount').textContent = response.networkFeedbackAvailable ? String(response.recentNetworkMatches ?? '—') : '—';
-  const pauseUntil = getPauseUntil();
-  $('pauseRemaining').textContent = pauseUntil === null ? t(language, 'noPause') : `${t(language, 'pauseRemaining')}: ${formatRemaining(pauseUntil, language)}`;
+
+  const pauseUntil = settings.pauseUntil;
+  $('pauseRemaining').textContent = pauseUntil === null ? t(language, 'noPause') : formatRemaining(pauseUntil, language);
+  $('pauseSummary').textContent = pauseUntil === null ? t(language, 'noPause') : formatRemaining(pauseUntil, language);
   $('cancelPause').hidden = pauseUntil === null;
   $('siteCosmeticAccess').hidden = !currentUrl.startsWith('http');
 }
@@ -61,6 +76,12 @@ async function refresh(): Promise<void> {
   response = await send({ type: 'GET_STATE', ...(currentDomain ? { domain: currentDomain } : {}) }) as StateResponse;
   render();
 }
+
+$('languageToggle').addEventListener('click', async () => {
+  const next: Language = language === 'fa' ? 'en' : 'fa';
+  await send({ type: 'SET_LANGUAGE', language: next });
+  await refresh();
+});
 
 $('globalToggle').addEventListener('change', async (event) => {
   const enabled = (event.currentTarget as HTMLInputElement).checked;
@@ -78,7 +99,11 @@ $('siteMode').addEventListener('change', async (event) => {
   await send({ type: 'SET_SITE_MODE', domain: currentDomain, mode });
   await refresh();
 });
-$('pauseMenu').addEventListener('click', () => { $('pausePanel').hidden = !$('pausePanel').hidden; });
+$('pauseMenu').addEventListener('click', () => {
+  const panel = $('pausePanel');
+  panel.hidden = !panel.hidden;
+  $('pauseMenu').setAttribute('aria-expanded', String(!panel.hidden));
+});
 document.querySelectorAll<HTMLButtonElement>('[data-pause]').forEach((button) => {
   button.addEventListener('click', async () => {
     const raw = button.dataset.pause ?? '10';
@@ -86,7 +111,10 @@ document.querySelectorAll<HTMLButtonElement>('[data-pause]').forEach((button) =>
     await refresh();
   });
 });
-$('cancelPause').addEventListener('click', async () => { await send({ type: 'PAUSE', minutes: 0 }); await refresh(); });
+$('cancelPause').addEventListener('click', async () => {
+  await send({ type: 'PAUSE', minutes: 0 });
+  await refresh();
+});
 $('openOptions').addEventListener('click', () => { void chrome.runtime.openOptionsPage(); });
 $('siteCosmeticAccess').addEventListener('click', async () => {
   try {
@@ -96,7 +124,22 @@ $('siteCosmeticAccess').addEventListener('click', async () => {
       await send({ type: 'SET_FEATURE', feature, enabled: true });
       showToast(language === 'fa' ? 'دسترسی ثبت شد؛ صفحه را دوباره بارگذاری کنید.' : 'Access saved; reload this page to apply it.');
     }
-  } catch (error) { showToast(error instanceof Error ? error.message : t(language, 'error')); }
+  } catch (error) {
+    showToast(error instanceof Error ? error.message : t(language, 'error'));
+  }
   await refresh();
 });
-void refresh().catch((error: unknown) => showToast(error instanceof Error ? error.message : t(language, 'error')));
+
+function schedulePauseRefresh(): void {
+  if (pauseRefreshTimer !== undefined) window.clearInterval(pauseRefreshTimer);
+  pauseRefreshTimer = window.setInterval(() => {
+    if (!response) return;
+    const until = response.state.settings.pauseUntil;
+    if (until !== null && until !== -1) {
+      const remaining = formatRemaining(until, language);
+      $('pauseRemaining').textContent = remaining;
+      $('pauseSummary').textContent = remaining;
+    }
+  }, 1000);
+}
+void refresh().then(schedulePauseRefresh).catch((error: unknown) => showToast(error instanceof Error ? error.message : t(language, 'error')));
