@@ -1,0 +1,21 @@
+{
+  "name": "clearshield-chrome-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A privacy-first Manifest V3 content and annoyance filtering extension.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "build": "node scripts/build.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "node scripts/lint.js",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "validate:manifest": "node scripts/validate-manifest.js",
+    "validate:rules": "node scripts/validate-rules.js",
+    "validate": "npm run validate:manifest && npm run validate:rules",
+    "package": "npm run check && node scripts/package-release.js",
+    "check": "npm run lint && npm run typecheck && npm run validate && npm run test"
+  },
+  "devDependencies": {"typescript": "5.8.3"},
+  "engines": {"node": ">=20.19.0"}
+}

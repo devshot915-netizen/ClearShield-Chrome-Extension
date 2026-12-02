@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>ClearShield — Settings</title>
+  <link rel="stylesheet" href="../styles/variables.css" />
+  <link rel="stylesheet" href="../styles/components.css" />
+  <link rel="stylesheet" href="../styles/global.css" />
+  <link rel="stylesheet" href="./dashboard.css" />
+</head>
+<body class="dashboard-body">
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2.5 27 7v8.5c0 7.1-4.6 11.6-11 14-6.4-2.4-11-6.9-11-14V7l11-4.5Z"/><path d="m10.5 16 3.6 3.6 7.7-8"/></svg></div>
+        <div><strong>ClearShield</strong><small>Browser protection</small></div>
+      </div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span>◫</span><span data-i18n="dashboard">داشبورد</span></button>
+        <button class="nav-item" data-page="websites"><span>◎</span><span data-i18n="websiteProtection">محافظت وب‌سایت‌ها</span></button>
+        <button class="nav-item" data-page="youtube"><span>▶</span><span data-i18n="youtubeProtection">محافظت یوتیوب</span></button>
+        <button class="nav-item" data-page="rules"><span>⌘</span><span data-i18n="filteringRules">قوانین فیلتر</span></button>
+        <button class="nav-item" data-page="lists"><span>☷</span><span data-i18n="lists">فهرست مجاز و مسدود</span></button>
+        <button class="nav-item" data-page="stats"><span>▥</span><span data-i18n="statistics">آمار و فعالیت</span></button>
+        <button class="nav-item" data-page="appearance"><span>◐</span><span data-i18n="appearance">ظاهر و زبان</span></button>
+        <button class="nav-item" data-page="advanced"><span>⚙</span><span data-i18n="advanced">تنظیمات پیشرفته</span></button>
+        <button class="nav-item" data-page="about"><span>ⓘ</span><span data-i18n="about">درباره ClearShield</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="sidebar-status-dot"></span><span id="sidebarStatus">—</span><span class="build-number">v1.0.0</span></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <div><button id="mobileMenu" class="icon-button mobile-menu" aria-label="Toggle navigation">☰</button><div><span class="top-eyebrow">CLEARSHIELD / <span id="breadcrumb">DASHBOARD</span></span><h1 id="pageTitle" data-i18n="dashboard">داشبورد</h1></div></div>
+        <div class="top-actions"><span class="connection-pill"><i></i><span data-i18n="privacy">حریم خصوصی</span></span><button id="topLanguage" class="secondary-button">EN / فا</button></div>
+      </header>
+      <div class="content-wrap">
+        <section class="page-section active" id="page-dashboard">
+          <div class="welcome-row"><div><h2 data-i18n="overview">نمای کلی</h2><p data-i18n="globalNote">خاموش‌کردن محافظت کلی، همه قوانین شبکه و پاک‌سازی ظاهری را متوقف می‌کند؛ تنظیمات اختصاصی سایت‌ها حفظ می‌شوند.</p></div><div class="shield-graphic"><svg viewBox="0 0 100 110"><path d="M50 5 88 20v30c0 26-15 43-38 54C27 93 12 76 12 50V20L50 5Z"/><path d="m31 53 13 13 26-29"/></svg></div></div>
+          <div class="metric-grid">
+            <article class="metric-card primary-metric"><div class="metric-head"><span data-i18n="globalStatus">وضعیت کلی</span><span class="metric-symbol">◉</span></div><strong id="metricProtection">—</strong><small id="metricProtectionHint">—</small><label class="switch large"><input id="dashboardGlobal" type="checkbox"><span></span></label></article>
+            <article class="metric-card"><div class="metric-head"><span data-i18n="cosmeticCount">عناصر پنهان‌شده (محلی)</span><span class="metric-symbol">✳</span></div><strong id="metricCosmetic">0</strong><small data-i18n="blocked">عناصر تبلیغاتی پنهان‌شده</small></article>
+            <article class="metric-card"><div class="metric-head"><span data-i18n="youtube">محافظت یوتیوب</span><span class="metric-symbol youtube-color">▶</span></div><strong id="metricYoutube">—</strong><small data-i18n="youtubeNote">فیلتر یوتیوب محدود و محافظه‌کارانه است.</small></article>
+          </div>
+          <div class="content-grid two-col">
+            <article class="panel-card"><div class="panel-title"><div><h3 data-i18n="pause">توقف موقت</h3><p data-i18n="pauseRemaining">زمان باقی‌مانده توقف</p></div><span class="panel-icon">Ⅱ</span></div><div class="pause-presets"><button data-pause="10">۱۰ دقیقه</button><button data-pause="30">۳۰ دقیقه</button><button data-pause="60">۱ ساعت</button><button data-pause="1440">۲۴ ساعت</button><button data-pause="indefinite">دستی</button></div><div class="inline-status"><span id="pauseStatus">—</span><button id="resumeProtection" class="text-button" hidden data-i18n="cancelPause">لغو توقف</button></div></article>
+            <article class="panel-card"><div class="panel-title"><div><h3 data-i18n="filteringRules">قوانین فیلتر</h3><p data-i18n="status">وضعیت</p></div><span class="panel-icon">⌘</span></div><div class="feature-line"><div><strong data-i18n="trackingProtection">محافظت در برابر ردیاب‌ها</strong><small>Google Analytics، TikTok Analytics و موارد محدود دیگر</small></div><label class="switch"><input id="dashboardTracking" type="checkbox"><span></span></label></div><div class="feature-line"><div><strong data-i18n="cosmeticFiltering">فیلتر ظاهری</strong><small data-i18n="permissionsNote">مجوز دسترسی به سایت‌ها فقط پس از تأیید شما درخواست می‌شود.</small></div><label class="switch"><input id="dashboardCosmetic" type="checkbox"><span></span></label></div></article>
+          </div>
+        </section>
+        <section class="page-section" id="page-websites">
+          <div class="section-intro"><h2 data-i18n="websiteProtection">محافظت وب‌سایت‌ها</h2><p data-i18n="globalNote">تنظیمات اختصاصی سایت‌ها بر تنظیمات کلی مقدم هستند، مگر وقتی محافظت کلی خاموش باشد.</p></div>
+          <article class="panel-card"><h3 data-i18n="addDomain">افزودن دامنه</h3><div class="form-row"><input id="siteDomainInput" type="text" placeholder="example.com" autocomplete="off"><select id="siteModeInput"><option value="inherit" data-i18n="inherit">پیروی از تنظیم کلی</option><option value="enabled" data-i18n="enable">فعال</option><option value="disabled" data-i18n="disable">خاموش</option></select><button id="addSite" class="primary-button" data-i18n="add">افزودن</button></div><div id="siteMessage" class="form-message" role="status"></div></article>
+          <article class="panel-card list-panel"><div class="panel-title"><div><h3 data-i18n="websiteProtection">وب‌سایت‌های تنظیم‌شده</h3><p data-i18n="search">جست‌وجو</p></div><input id="siteSearch" class="search-input" type="search" placeholder="Search"></div><div id="siteEntries" class="entry-list"></div></article>
+        </section>
+        <section class="page-section" id="page-youtube">
+          <div class="section-intro"><h2 data-i18n="youtubeProtection">محافظت یوتیوب</h2><p data-i18n="youtubeNote">فیلتر یوتیوب محدود و محافظه‌کارانه است.</p></div>
+          <article class="panel-card youtube-panel"><div class="large-feature"><div class="feature-badge youtube-badge">▶</div><div class="feature-copy"><h3 data-i18n="youtube">محافظت یوتیوب</h3><p data-i18n="preservePlayback">پخش ویدئو، ورود به حساب، جست‌وجو و کنترل‌های پخش دست‌کاری نمی‌شوند.</p></div><label class="switch large"><input id="youtubeEnabled" type="checkbox"><span></span></label></div><div class="notice warning"><strong>⚠</strong><span data-i18n="youtubeNote">فیلتر یوتیوب محدود و محافظه‌کارانه است و ممکن است همه تبلیغات را حذف نکند.</span></div><div class="feature-line"><div><strong data-i18n="youtubeCosmetic">پنهان‌سازی عناصر تبلیغاتی یوتیوب</strong><small>فقط نشانه‌گذاری‌های شناخته‌شدهٔ تبلیغاتی در رابط صفحه</small></div><label class="switch"><input id="youtubeCosmetic" type="checkbox"><span></span></label></div><button id="resetYoutube" class="secondary-button" data-i18n="reset">بازنشانی تنظیمات یوتیوب</button></article>
+        </section>
+        <section class="page-section" id="page-rules">
+          <div class="section-intro"><h2 data-i18n="filteringRules">قوانین فیلتر</h2><p>قواعد شبکه و پاک‌سازی ظاهری مستقل از یکدیگر کنترل می‌شوند.</p></div>
+          <article class="panel-card"><div class="feature-line"><div><strong data-i18n="networkFiltering">فیلتر شبکه تبلیغات</strong><small>فهرست محدود دامنه‌های تبلیغاتی شناخته‌شده؛ بدون مسدودکردن عمومی اسکریپت‌ها</small></div><span class="state-tag">DNR</span></div><div class="feature-line"><div><strong data-i18n="trackingProtection">محافظت در برابر ردیاب‌ها</strong><small>به‌صورت پیش‌فرض خاموش است و می‌تواند عملکرد برخی سایت‌ها را تغییر دهد.</small></div><label class="switch"><input id="rulesTracking" type="checkbox"><span></span></label></div><div class="feature-line"><div><strong data-i18n="cosmeticFiltering">فیلتر ظاهری</strong><small>فقط عناصر با نشانه‌های مشخص تبلیغاتی؛ نیازمند دسترسی سایت</small></div><label class="switch"><input id="rulesCosmetic" type="checkbox"><span></span></label></div><div class="notice info"><span data-i18n="permissionsNote">مجوز دسترسی به سایت‌ها فقط پس از تأیید شما درخواست می‌شود. بدون این مجوز، فیلتر شبکه همچنان کار می‌کند.</span></div><button id="grantAllCosmetic" class="primary-button" data-i18n="grantCosmetic">اعطای دسترسی برای فیلتر ظاهری همه سایت‌ها</button></article>
+        </section>
+        <section class="page-section" id="page-lists">
+          <div class="section-intro"><h2 data-i18n="lists">فهرست مجاز و مسدود</h2><p>دامنه‌های فهرست مجاز از قواعد ClearShield مستثنا می‌شوند؛ دامنه‌های مسدودشده به‌صورت مستقیم مسدود می‌شوند.</p></div>
+          <div class="content-grid two-col">
+            <article class="panel-card"><div class="panel-title"><h3 data-i18n="allowlist">فهرست مجاز</h3><span class="count-tag" id="allowCount">0</span></div><form class="domain-form" id="allowForm"><input id="allowInput" placeholder="example.com" autocomplete="off"><button class="primary-button" type="submit" data-i18n="add">افزودن</button></form><div class="form-message" id="allowMessage" role="status"></div><div class="list-tools"><button id="exportAllow" class="text-button">خروجی</button><label class="text-button file-mini">ورود<input id="importAllow" type="file" accept="application/json,.json"></label></div><div class="entry-list compact" id="allowEntries"></div></article>
+            <article class="panel-card"><div class="panel-title"><h3 data-i18n="blocklist">فهرست مسدود</h3><span class="count-tag" id="blockCount">0</span></div><form class="domain-form" id="blockForm"><input id="blockInput" placeholder="example.com" autocomplete="off"><button class="primary-button" type="submit" data-i18n="add">افزودن</button></form><div class="form-message" id="blockMessage" role="status"></div><div class="list-tools"><button id="exportBlock" class="text-button">خروجی</button><label class="text-button file-mini">ورود<input id="importBlock" type="file" accept="application/json,.json"></label></div><div class="entry-list compact" id="blockEntries"></div></article>
+          </div>
+          <article class="panel-card"><h3 data-i18n="privacy">حریم خصوصی</h3><p data-i18n="noTelemetry">بدون تله‌متری، بدون ارسال سابقه مرور و بدون سرور خارجی.</p><p class="muted-copy">فهرست‌ها فقط روی دستگاه شما ذخیره می‌شوند. از واردکردن دامنه‌هایی که به آن‌ها اعتماد ندارید خودداری کنید.</p></article>
+        </section>
+        <section class="page-section" id="page-stats">
+          <div class="section-intro"><h2 data-i18n="statistics">آمار و فعالیت</h2><p data-i18n="statsNote">آمار عناصر ظاهری از خود صفحه گزارش می‌شود. شمارش شبکه فقط با مجوز بازخورد Chrome قابل مشاهده است.</p></div>
+          <div class="content-grid two-col"><article class="metric-card"><span data-i18n="cosmeticCount">عناصر پنهان‌شده (محلی)</span><strong id="statsCosmetic">0</strong><small>از زمان نصب یا آخرین بازنشانی</small></article><article class="metric-card"><span data-i18n="networkCount">تطبیق‌های اخیر قوانین شبکه</span><strong id="statsNetwork">—</strong><small id="feedbackStatus">—</small></article><article class="metric-card"><span>۷ روز اخیر</span><strong id="statsWeek">0</strong><small>عناصر ظاهری پنهان‌شده</small></article></div>
+          <article class="panel-card"><div class="panel-title"><div><h3 data-i18n="events">رویدادهای اخیر</h3><p>فقط رویدادهای محلی ClearShield</p></div><button id="clearEvents" class="secondary-button" data-i18n="clearEvents">پاک‌کردن رویدادها</button></div><div id="activityEntries" class="activity-list"></div><div class="stats-actions"><button id="requestFeedback" class="primary-button" data-i18n="requestFeedback">فعال‌سازی مشاهده تطبیق‌های اخیر شبکه</button><button id="resetStats" class="secondary-button" data-i18n="resetStats">بازنشانی آمار</button></div></article>
+        </section>
+        <section class="page-section" id="page-appearance">
+          <div class="section-intro"><h2 data-i18n="appearance">ظاهر و زبان</h2><p>تنظیمات نمایش روی همین مرورگر ذخیره می‌شوند.</p></div>
+          <article class="panel-card"><h3 data-i18n="theme">پوسته</h3><div class="choice-row" id="themeChoices"><button data-theme="dark">◐ <span data-i18n="dark">تیره</span></button><button data-theme="light">☼ <span data-i18n="light">روشن</span></button><button data-theme="system">▣ <span data-i18n="system">سیستم</span></button></div><div class="divider"></div><h3 data-i18n="language">زبان</h3><div class="choice-row" id="languageChoices"><button data-language="fa">فارسی</button><button data-language="en">English</button></div></article>
+        </section>
+        <section class="page-section" id="page-advanced">
+          <div class="section-intro"><h2 data-i18n="advanced">تنظیمات پیشرفته</h2><p>از تنظیمات خود یک نسخه پشتیبان تهیه کنید یا آن را بازیابی کنید.</p></div>
+          <article class="panel-card"><h3 data-i18n="activityRetention">مدت نگهداری فعالیت</h3><div class="form-row retention-row"><label for="retentionDays">مدت نگهداری رویدادهای محلی</label><select id="retentionDays"><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="90">90 days</option></select></div></article>
+          <article class="panel-card"><h3 data-i18n="export">پشتیبان‌گیری تنظیمات</h3><p class="muted-copy">یک فایل JSON از تنظیمات، دامنه‌های مجاز و مسدود و وضعیت سایت‌ها ذخیره می‌شود. آمار و اطلاعات مرور در فایل نیست.</p><div class="button-row"><button id="exportSettings" class="primary-button" data-i18n="export">پشتیبان‌گیری تنظیمات</button><label class="secondary-button file-label"><span data-i18n="import">بازیابی تنظیمات</span><input id="importFile" type="file" accept="application/json,.json"></label></div><div id="backupMessage" class="form-message" role="status"></div></article>
+          <article class="panel-card danger-panel"><h3 data-i18n="reset">بازنشانی تنظیمات</h3><p class="muted-copy">این کار تنظیمات، فهرست‌ها و استثناهای سایت را به حالت اولیه برمی‌گرداند. رویدادها و آمار جداگانه باقی می‌مانند.</p><button id="resetSettings" class="danger-button" data-i18n="reset">بازنشانی تنظیمات</button></article>
+        </section>
+        <section class="page-section" id="page-about">
+          <div class="about-hero"><div class="brand-mark big-mark"><svg viewBox="0 0 32 32"><path d="M16 2.5 27 7v8.5c0 7.1-4.6 11.6-11 14-6.4-2.4-11-6.9-11-14V7l11-4.5Z"/><path d="m10.5 16 3.6 3.6 7.7-8"/></svg></div><h2>ClearShield</h2><p data-i18n="version">نسخه ۱.۰.۰</p></div>
+          <article class="panel-card"><h3 data-i18n="about">درباره ClearShield</h3><p data-i18n="aboutText">ClearShield یک افزونه محلی و شفاف برای کنترل بخشی از تبلیغات، مزاحمت‌ها و درخواست‌های ردیابی است.</p><div class="divider"></div><h3 data-i18n="privacy">حریم خصوصی</h3><p data-i18n="noTelemetry">بدون تله‌متری، بدون ارسال سابقه مرور و بدون سرور خارجی.</p><a class="plain-link" href="https://github.com/devshot915-netizen/ClearShield-Chrome-Extension" target="_blank" rel="noreferrer">GitHub repository ↗</a></article>
+        </section>
+        <div class="global-toast" id="globalToast" role="status" aria-live="polite"></div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="./dashboard.js"></script>
+</body>
+</html>
