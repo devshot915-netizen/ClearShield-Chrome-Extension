@@ -47,6 +47,7 @@ declare namespace chrome {
     function getRegisteredContentScripts(filter?: { ids?: string[] }): Promise<RegisteredContentScript[]>;
     function registerContentScripts(scripts: RegisteredContentScript[]): Promise<void>;
     function updateContentScripts(scripts: RegisteredContentScript[]): Promise<void>;
+    function executeScript<Result>(injection: { target: { tabId: number }; func: () => Result }): Promise<Array<{ result?: Result }>>;
   }
   namespace declarativeNetRequest {
     interface Rule {

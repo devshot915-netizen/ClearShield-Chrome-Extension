@@ -2,7 +2,7 @@
 
 ## Load the release
 
-1. Download and extract `ClearShield-1.0.0.zip`.
+1. Download and extract `ClearShield-1.1.0.zip`.
 2. Open `chrome://extensions` in Chrome.
 3. Enable Developer mode.
 4. Click Load unpacked and select the extracted directory containing `manifest.json`.

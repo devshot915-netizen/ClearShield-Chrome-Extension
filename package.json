@@ -1,6 +1,6 @@
 {
   "name": "clearshield-chrome-extension",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "A privacy-first Manifest V3 content and annoyance filtering extension.",
   "type": "module",

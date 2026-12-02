@@ -18,7 +18,9 @@ No screenshots are included in this source release. The UI should be captured fr
 - Custom allowlist and blocklist, including JSON import and export.
 - Independent, opt-in tracking ruleset.
 - Independent YouTube ruleset, defaulting to **off**, with separately controlled cosmetic selectors.
-- Optional cosmetic filtering. Site access is requested only after a user action; the network filter does not require broad page access.
+- One-click cleanup of recognizable ad slots on the active tab, using temporary `activeTab` access; no repeated per-site permission prompt is needed for this manual action.
+- Optional automatic cosmetic filtering. Its separate site-access controls remain opt-in; the network filter does not require broad page access.
+- A per-site network allow exception, so a user can genuinely allow a website's ad requests without disabling protection elsewhere. This does not bypass subscription gates or anti-adblock checks.
 - Persian/English localization and dark/light/system appearance.
 - Local settings backup and restoration.
 - Local cosmetic-element counts and activity events. Network-match inspection is optional and requires Chrome's `declarativeNetRequestFeedback` permission; the displayed value is a recent match count, not a lifetime total.
@@ -46,7 +48,7 @@ npm run check
 npm run package
 ```
 
-The production extension is written to `dist/`. The versioned archive is written to `release/ClearShield-1.0.0.zip`.
+The production extension is written to `dist/`. The versioned archive is written to `release/ClearShield-1.1.0.zip`.
 
 Useful scripts:
 
@@ -63,13 +65,13 @@ Useful scripts:
 
 ## Using website controls
 
-The popup shows the current hostname and allows it to inherit global settings or use an explicit enabled/disabled mode. The dashboard's Website Protection page manages saved overrides. The Allowlist exempts requests initiated by the listed websites from ClearShield's blocking rules; it does not whitelist those domains as destinations on unrelated websites. Custom blocklist domains are direct domain blocks and can break sites that depend on those hosts; add entries carefully.
+The popup shows the current hostname and allows it to inherit global settings or use an explicit enabled/disabled mode. **Allow ads on this site** adds a saved network exception for requests initiated by that website; use the same button to restore blocking. **Clean ads from this page** removes only recognized ad-slot elements from the currently active tab when clicked. The dashboard's Website Protection page manages saved overrides. The Allowlist exempts requests initiated by the listed websites from ClearShield's blocking rules; it does not whitelist those domains as destinations on unrelated websites. Custom blocklist domains are direct domain blocks and can break sites that depend on those hosts; add entries carefully.
 
 A global OFF state or active global pause takes precedence over site-specific settings. Site-specific `enabled` means “do not disable protection for this site”; it does not override a globally disabled extension.
 
 ## YouTube filtering limitations
 
-YouTube filtering is **off by default** and independent from the global website filter. When explicitly enabled, ClearShield turns on a small set of narrowly scoped DNR request rules and, only when separately enabled, known ad-related cosmetic selectors. It does not alter player internals, delivery mechanisms, authentication, DRM, subscription access, or anti-adblock behavior. These rules may stop matching as YouTube changes. If playback or navigation is affected, disable YouTube filtering independently.
+YouTube filtering is **off by default** and independent from the global website filter. When explicitly enabled, ClearShield turns on a small set of narrowly scoped DNR request rules and, only when separately enabled, known ad-related cosmetic selectors. It does not alter player internals, delivery mechanisms, authentication, DRM, subscription access, or anti-adblock behavior. The current-tab cleanup button also leaves subscription and anti-adblock prompts untouched. These rules may stop matching as YouTube changes. If playback or navigation is affected, disable YouTube filtering independently.
 
 ## Permissions
 
@@ -78,8 +80,8 @@ YouTube filtering is **off by default** and independent from the global website 
 | `storage` | Persist settings, local counters, and the activity list. |
 | `alarms` | Expire timed pauses without relying on a continuously running worker. |
 | `declarativeNetRequest` | Apply documented static and dynamic network rules. |
-| `activeTab` | Read the current tab after the user opens the popup. |
-| `scripting` | Register the isolated cosmetic content script after site access is granted. |
+| `activeTab` | Temporarily access the current tab after the user invokes ClearShield; it is not a permanent host permission. |
+| `scripting` | Run the explicitly clicked, limited ad-slot cleanup on the active tab and register optional cosmetic filtering. |
 | Optional `declarativeNetRequestFeedback` | Read recent DNR rule matches for the optional statistics view. |
 | Optional `http://*/*` and `https://*/*` | Allow the user to opt into cosmetic filtering across websites. These are not requested at installation. |
 

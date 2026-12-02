@@ -18,13 +18,13 @@
         </div>
         <div class="brand-copy">
           <strong>ClearShield</strong>
-          <span data-i18n="appSubtitle">محافظ هوشمند مرور وب</span>
+          <span data-i18n="appSubtitle">فیلتر تبلیغات و ردیاب‌ها</span>
         </div>
       </div>
       <button id="languageToggle" class="language-toggle" type="button" aria-label="Change language">EN</button>
     </header>
 
-    <section class="protection-card" aria-labelledby="globalHeading">
+    <section class="protection-card" aria-label="Global protection">
       <div class="protection-card-top">
         <div class="protection-copy">
           <span class="overline" data-i18n="globalProtection">محافظت کلی</span>
@@ -41,7 +41,7 @@
       </div>
       <div class="protection-card-bottom">
         <span class="shield-mini" aria-hidden="true">✓</span>
-        <span data-i18n="globalNote">خاموش‌کردن محافظت کلی، همه قوانین شبکه و پاک‌سازی ظاهری را متوقف می‌کند.</span>
+        <span data-i18n="globalNote">کنترل همه فیلترها از یک کلید</span>
       </div>
     </section>
 
@@ -49,13 +49,9 @@
       <div class="card-heading">
         <div>
           <span class="overline" data-i18n="currentWebsite">وب‌سایت فعلی</span>
-          <strong data-i18n="siteProtection">محافظت این وب‌سایت</strong>
+          <strong id="domainText" dir="ltr">—</strong>
         </div>
-        <span class="heading-icon" aria-hidden="true">◎</span>
-      </div>
-      <div class="domain-display">
-        <span class="domain-symbol" aria-hidden="true">↗</span>
-        <strong id="domainText" dir="ltr">—</strong>
+        <span class="site-state-pill" id="siteStatus">—</span>
       </div>
       <label class="field-label" for="siteMode" data-i18n="siteMode">وضعیت این سایت</label>
       <select id="siteMode" class="select-control">
@@ -63,11 +59,11 @@
         <option value="enabled" data-i18n="enable">فعال</option>
         <option value="disabled" data-i18n="disable">خاموش</option>
       </select>
-      <div class="site-footer">
-        <span class="site-state-dot" id="siteStateDot"></span>
-        <span id="siteStatus">—</span>
+      <div class="site-actions">
+        <button id="siteAllowAds" class="site-action site-action-secondary" type="button" hidden data-i18n="allowAdsHere">اجازه تبلیغات این سایت</button>
+        <button id="siteCleanPage" class="site-action site-action-primary" type="button" hidden data-i18n="cleanPageAds">پاک‌سازی صفحه</button>
       </div>
-      <button id="siteCosmeticAccess" class="permission-link" type="button" hidden data-i18n="sitePermission">اعطای دسترسی این سایت</button>
+      <p class="site-action-note" data-i18n="siteActionNote">فقط جایگاه تبلیغاتی؛ پیام‌های اشتراک دست‌نخورده می‌مانند.</p>
     </section>
 
     <section class="quick-controls" aria-label="Quick controls">
@@ -114,21 +110,10 @@
       </div>
     </section>
 
-    <section class="stats-row" aria-label="Local statistics">
-      <article class="stat-card">
-        <span class="stat-icon cosmetic-stat" aria-hidden="true">✦</span>
-        <div><strong id="cosmeticCount">—</strong><span data-i18n="cosmeticCount">عناصر پنهان‌شده (محلی)</span></div>
-      </article>
-      <article class="stat-card">
-        <span class="stat-icon network-stat" aria-hidden="true">⌁</span>
-        <div><strong id="networkCount">—</strong><span data-i18n="networkCount">تطبیق‌های اخیر شبکه</span></div>
-      </article>
-    </section>
-
     <footer class="popup-footer">
-      <span class="footer-version">CLEARSHIELD <b>1.0.0</b></span>
+      <span class="footer-version">CLEARSHIELD <b>1.1.0</b></span>
       <button id="openOptions" class="dashboard-button" type="button">
-        <span data-i18n="openDashboard">باز کردن داشبورد</span>
+        <span data-i18n="openDashboard">تنظیمات بیشتر</span>
         <span aria-hidden="true">↗</span>
       </button>
     </footer>
